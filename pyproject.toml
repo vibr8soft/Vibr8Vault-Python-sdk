@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vibr8vault-sdk"
+version = "0.5.0"
+description = "Python SDK for Vibr8Vault — a self-hosted secrets manager"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Vibr8Soft", email = "pypi@vibr8soft.com" },
+]
+keywords = ["secrets", "vault", "secrets-manager", "vibr8vault", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27,<1",
+    "typing_extensions>=4.0",
+]
+
+[project.urls]
+Homepage = "https://vault.vibr8soft.com"
+Repository = "https://github.com/vibr8soft/Vibr8Vault-Python-sdk"
+Issues = "https://github.com/vibr8soft/Vibr8Vault-Python-sdk/issues"
+Documentation = "https://github.com/vibr8soft/Vibr8Vault-Python-sdk#readme"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-httpx>=0.35",
+    "mypy>=1.10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vibr8vault"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+disable_error_code = ["no-any-return"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
