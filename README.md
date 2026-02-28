@@ -35,9 +35,15 @@ from vibr8vault import Vibr8Vault
 
 vault = Vibr8Vault(address="http://localhost:8200", token="your-service-token")
 
-# Read a secret
+# Write a secret
+vault.secrets.write("apps/backend/prod", {
+    "DB_PASSWORD": "s3cret",
+    "API_KEY": "ak_live_xyz",
+})
+
+# Read it back
 secret = vault.secrets.read("apps/backend/prod")
-print(secret["data"]["DB_PASSWORD"])
+print(secret["data"]["DB_PASSWORD"])  # → s3cret
 
 # List secrets under a prefix
 listing = vault.secrets.list("apps/")
