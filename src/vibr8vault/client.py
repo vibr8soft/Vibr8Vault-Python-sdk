@@ -17,6 +17,7 @@ from .types import (
     StatusResponse,
     TokenListResponse,
     TokenResponse,
+    RestoreResponse,
     UnsealResponse,
     UserListResponse,
     UserResponse,
@@ -190,6 +191,30 @@ class Vibr8Vault:
 
         def seal(self) -> None:
             self._http.request("POST", "/sys/seal")
+
+        def backup(self, passphrase: str, include_audit: bool = True) -> bytes:
+            """Download a passphrase-encrypted backup (.vvb) of the entire vault.
+
+            Requires an admin (root or operator) token.
+            """
+            return self._http.request_raw(
+                "POST",
+                "/sys/backup",
+                {"passphrase": passphrase, "include_audit": include_audit},
+            )
+
+        def restore(self, data: bytes, passphrase: str) -> RestoreResponse:
+            """Restore a backup into a fresh (uninitialized) vault.
+
+            The vault remains sealed afterwards; unseal it with the shards
+            from the time of the backup.
+            """
+            return self._http.request_multipart(
+                "POST",
+                "/sys/restore",
+                data={"passphrase": passphrase},
+                files={"file": data},
+            )
 
     class _Namespaces:
         def __init__(self, http: HTTPTransport) -> None:

@@ -89,6 +89,12 @@ class UnsealResponse(TypedDict):
     sealed: bool
 
 
+class RestoreResponse(TypedDict):
+    restored: bool
+    entries: int
+    message: str
+
+
 class UserResponse(TypedDict):
     id: str
     username: str
