@@ -100,6 +100,8 @@ vault.sys.health()
 vault.sys.status()
 vault.sys.unseal(key)
 vault.sys.seal()
+vault.sys.backup(passphrase, include_audit=True)  # → bytes (.vvb)
+vault.sys.restore(data, passphrase)               # fresh vault only
 ```
 
 ### Namespaces
