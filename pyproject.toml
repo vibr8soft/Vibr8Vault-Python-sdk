@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vibr8vault-sdk"
-version = "0.6.0"
+version = "0.7.0"
 description = "Python SDK for Vibr8Vault — a self-hosted secrets manager"
 readme = "README.md"
 license = "MIT"
