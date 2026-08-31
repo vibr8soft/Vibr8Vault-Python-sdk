@@ -151,5 +151,5 @@ except Vibr8VaultError as e:
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.11+
 - A running Vibr8Vault instance
